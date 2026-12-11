@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Connect — By Students, For Students.</title>
+    <meta
+      name="description"
+      content="A trusted campus ecosystem where students can buy, sell, share original educational resources, receive packages inside their hostels and earn money through student-powered delivery services."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F8FAFC] text-[#0B1F3A] antialiased selection:bg-blue-600 selection:text-white">
+    <div id="root"></div>
+    <script id="cc-bootstrap">
+      (function () {
+        var base = './dist/';
+        var icon = document.querySelector('link[rel="icon"]');
+        if (icon) icon.href = './public/favicon.svg';
+
+        var css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.href = base + 'assets/campus-connect.css';
+        document.head.appendChild(css);
+
+        var script = document.createElement('script');
+        script.type = 'module';
+        script.src = base + 'assets/campus-connect.js';
+        script.onerror = function () {
+          var root = document.getElementById('root');
+          if (root) {
+            root.innerHTML =
+              '<div style="font-family:Inter,system-ui,sans-serif;max-width:560px;margin:64px auto;padding:28px;border:1px solid #e2e8f0;border-radius:16px;background:#ffffff;color:#0b1f3a">' +
+              '<h2 style="margin:0 0 8px;font-size:20px">Campus Connect build files not found</h2>' +
+              '<p style="margin:0;color:#475569;font-size:14px;line-height:1.6">Run <code>npm install</code> and <code>npm run build</code> (or <code>npm run dev</code>) to generate the frontend bundle before opening via Live Server.</p>' +
+              '</div>';
+          }
+        };
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>

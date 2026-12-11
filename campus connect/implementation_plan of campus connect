@@ -1,0 +1,88 @@
+# Implementation Plan - Redesigned Campus Connect App
+
+Recreate and elevate the **Campus Connect** web application with a premium, modern design, rich micro-animations, glassmorphic dark mode, real-time interactivity, and full feature parity with the Replit original (plus enhanced capabilities).
+
+## User Review Required
+
+> [!IMPORTANT]
+> **Tech Stack & Execution Plan:**
+> - **Frontend**: HTML5, Modern CSS3 (Glassmorphism, custom CSS variables, responsive design, animations), Modular JavaScript (ES6+ with reactive state store).
+> - **Icons & Visuals**: Lucide Icons CDN, Google Fonts (Outfit & Inter), dynamic AI-generated realistic imagery for marketplace products & resource previews.
+> - **Data Persistence**: `localStorage` backed reactive store supporting live CRUD for Marketplace, Gate Handoffs, Partner Desk, Study Shelf, and Notifications.
+> - **Local Server**: Python `http.server` running on a local port with automatic dev server preview.
+
+## Key Features & Redesign Highlights
+
+1. **Dashboard & Board Overview**
+   - Live Date/Time header, System Status Indicator ("All Clear / Active Gate Runners").
+   - Metric summary cards: Active Listings, Partners Online, Active Deliveries, Unread Notes.
+   - "Fresh on the Board" marketplace showcase with quick view.
+   - "Little Updates" live activity ticker feed.
+   - Quick action cards for quick posting, delivery request, and note sharing.
+
+2. **Campus Market (`/marketplace`) & Create Listing Modal**
+   - Filter by Category (Study, Room, Mobility, Electronics, Books) & Keyword search.
+   - Card view with price badge (₹), seller verification status, condition tag, item image, and actions (Message Seller, Buy/Request, Mark Sold).
+   - "Post New Item" modal with title, category, price, condition, description, and preview image generator.
+
+3. **Gate-to-Room Handoffs (`/delivery`) & Live Delivery Simulator**
+   - "Request Gate Handoff" form: Select Gate (North Gate, Main Gate, South Gate), Hostel, Room #, Items/Packages, Tip/Runner Fee (₹), Instructions.
+   - Live Handoffs Board with status filters (All, Mine, Available, In-Transit, Completed).
+   - Interactive Delivery Tracking Step Progress bar (Gate Pickup -> Partner Assigned -> On the Move -> Arrived at Room).
+
+4. **Partner Desk (`/partner`)**
+   - Student Runner Dashboard with weekly stats: Completed Handoffs, Active Mins, Total Earnings (₹).
+   - Partner Status Toggle ("Available Now" / "Offline").
+   - Real-time list of available delivery requests with "Accept Order" and "Mark Delivered" actions.
+
+5. **Study Shelf / Academic Resources (`/resources`)**
+   - Notes, PYQs, Cheat Sheets, Lab Manuals indexed by Subject/Branch.
+   - Filter by Resource Type & Subject search.
+   - Free / Paid resource tags with preview and instant download/view drawer.
+   - "Share Resource" upload form.
+
+6. **Notification Center (`/notifications`)**
+   - Categorized notification feed (Marketplace inquiries, Delivery tracking alerts, Partner updates).
+   - Read/Unread state with "Mark All as Read".
+
+7. **Verified Student Profile & Digital Student ID (`/profile`)**
+   - 3D Holographic Digital Student ID Card (Student Name, Roll No, Branch, Hostel, QR code, Verified Student Badge).
+   - Delivery Partner Mode Toggle Switch.
+   - User Activity Metrics (Listings, Deliveries, Resources shared).
+
+---
+
+## Proposed Changes
+
+### Workspaces Directory: `c:\Users\Hp\Downloads\campus connect`
+
+#### [NEW] [index.html](file:///c:/Users/Hp/Downloads/campus%20connect/index.html)
+- Main single page application structure, header, sidebar nav, mobile bottom bar, modal containers, notification toast container.
+
+#### [NEW] [styles.css](file:///c:/Users/Hp/Downloads/campus%20connect/styles.css)
+- Comprehensive design system: color palette (Deep Navy, Hyper Violet, Emerald Green, Electric Cyan), dark mode glassmorphism, glowing borders, custom scrollbars, animations, responsive grid layouts.
+
+#### [NEW] [app.js](file:///c:/Users/Hp/Downloads/campus%20connect/app.js)
+- Core application router, reactive state manager (`localStorage`), view renderer for Dashboard, Marketplace, Deliveries, Partner Desk, Study Shelf, Notifications, and Profile views.
+- Sample data initializers (pre-loaded marketplace items, handoffs, resources, notifications).
+- Interactive modals (Create Listing, Request Handoff, Share Resource, Item Detail view).
+
+#### [NEW] [images/](file:///c:/Users/Hp/Downloads/campus%20connect/images)
+- Generated high-quality realistic product & resource imagery using `generate_image` tool.
+
+---
+
+## Verification Plan
+
+### Automated / Local Server Verification
+- Launch local web server via `python -m http.server 8080` in `c:\Users\Hp\Downloads\campus connect`.
+- Use `browser_subagent` to open `http://localhost:8080` and verify:
+  1. All 7 tabs (Dashboard, Market, Deliveries, Partner Desk, Study Shelf, Notifications, Profile) load and navigate smoothly.
+  2. Create a new marketplace item and verify it appears immediately in the market grid and dashboard.
+  3. Submit a new Gate Handoff request and verify it appears in both Deliveries board and Partner Desk.
+  4. Toggle Delivery Partner status to "Available Now" and accept a delivery.
+  5. Add a study resource and verify search filtering.
+  6. Check responsive layouts and dark mode visual aesthetics.
+
+### Visual Quality Check
+- Take browser screenshots via `browser_subagent` to ensure top-tier design aesthetics (glowing cards, crisp typography, clean alignment, zero layout breaks).

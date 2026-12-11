@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Connect — Next-Gen Student Hub</title>
+  <meta name="description" content="Campus Connect — P2P Marketplace, Gate-to-Room Handoffs, Partner Desk & Academic Study Shelf for Students.">
+  
+  <!-- Remix Icons & Font Awesome CDN for Crisp Modern Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Glassmorphic Design System -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo-icon">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div class="brand-text">
+          <h1>CAMPUS<br>CONNECT</h1>
+          <span>Student Network</span>
+        </div>
+      </div>
+
+      <div class="nav-section-title">Main Menu</div>
+      <ul class="nav-menu">
+        <li>
+          <a href="#/dashboard" class="nav-link active" data-view="dashboard">
+            <i class="fa-solid fa-house"></i>
+            <span>Overview</span>
+          </a>
+        </li>
+        <li>
+          <a href="#/marketplace" class="nav-link" data-view="marketplace">
+            <i class="fa-solid fa-store"></i>
+            <span>Campus Market</span>
+            <span class="nav-badge" id="nav-market-count">12</span>
+          </a>
+        </li>
+        <li>
+          <a href="#/delivery" class="nav-link" data-view="delivery">
+            <i class="fa-solid fa-truck-ramp-box"></i>
+            <span>Gate Handoffs</span>
+            <span class="nav-badge" id="nav-delivery-count">2</span>
+          </a>
+        </li>
+        <li>
+          <a href="#/partner" class="nav-link" data-view="partner">
+            <i class="fa-solid fa-user-ninja"></i>
+            <span>Partner Desk</span>
+          </a>
+        </li>
+        <li>
+          <a href="#/resources" class="nav-link" data-view="resources">
+            <i class="fa-solid fa-book-bookmark"></i>
+            <span>Study Shelf</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-section-title">Personal</div>
+      <ul class="nav-menu">
+        <li>
+          <a href="#/notifications" class="nav-link" data-view="notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+            <span class="nav-badge" id="nav-notif-count">3</span>
+          </a>
+        </li>
+        <li>
+          <a href="#/profile" class="nav-link" data-view="profile">
+            <i class="fa-solid fa-id-card"></i>
+            <span>Digital ID & Profile</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <img src="images/avatar.jpg" alt="Aarav Mehta" class="user-avatar-img">
+          <div class="user-mini-info">
+            <h4>Aarav Mehta</h4>
+            <p>CS23B1042 · Tagore Hall</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      
+      <!-- Top Sticky Header -->
+      <header class="top-header">
+        <div class="header-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="global-search-input" placeholder="Search marketplace, notes, gate handoffs...">
+          <span class="search-shortcut">Ctrl+K</span>
+        </div>
+
+        <div class="header-actions">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span id="board-status-text">Board Status: All Clear</span>
+          </div>
+
+          <button class="icon-btn" id="theme-toggle-btn" title="Toggle Theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+
+          <button class="icon-btn" id="notif-bell-btn" title="Notifications">
+            <i class="fa-solid fa-bell"></i>
+            <span class="badge" id="header-notif-badge">3</span>
+          </button>
+
+          <button class="btn-primary" id="header-action-btn">
+            <i class="fa-solid fa-plus"></i>
+            <span>New Action</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content Container -->
+      <main class="content-container" id="app-view">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav">
+    <a href="#/dashboard" class="mobile-nav-item active" data-view="dashboard">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+    <a href="#/marketplace" class="mobile-nav-item" data-view="marketplace">
+      <i class="fa-solid fa-store"></i>
+      <span>Market</span>
+    </a>
+    <a href="#/delivery" class="mobile-nav-item" data-view="delivery">
+      <i class="fa-solid fa-truck-ramp-box"></i>
+      <span>Handoffs</span>
+    </a>
+    <a href="#/partner" class="mobile-nav-item" data-view="partner">
+      <i class="fa-solid fa-user-ninja"></i>
+      <span>Partner</span>
+    </a>
+    <a href="#/profile" class="mobile-nav-item" data-view="profile">
+      <i class="fa-solid fa-user"></i>
+      <span>Profile</span>
+    </a>
+  </nav>
+
+  <!-- Modal Container Overlay -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container" id="modal-content">
+      <!-- Modal body dynamically inserted -->
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Main Application Script -->
+  <script src="app.js"></script>
+</body>
+</html>
